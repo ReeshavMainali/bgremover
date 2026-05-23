@@ -1,0 +1,81 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>BgDrop — Background Remover</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link href="https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&family=Syne:wght@400;600;700;800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="/static/css/style.css" />
+</head>
+<body>
+  <div class="grain"></div>
+
+  <header>
+    <div class="logo">
+      <span class="logo-icon">◈</span>
+      <span>BgDrop</span>
+    </div>
+    <p class="tagline">Batch background removal. Fast, clean, local.</p>
+  </header>
+
+  <main>
+    <!-- Drop Zone -->
+    <section class="dropzone-wrap" id="dropzoneWrap">
+      <div class="dropzone" id="dropzone">
+        <div class="drop-inner">
+          <div class="drop-icon">
+            <svg width="48" height="48" viewBox="0 0 48 48" fill="none">
+              <path d="M24 8L24 32M24 8L16 16M24 8L32 16" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
+              <path d="M8 36H40" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"/>
+            </svg>
+          </div>
+          <p class="drop-title">Drop images here</p>
+          <p class="drop-sub">PNG, JPG, WEBP, BMP, TIFF supported</p>
+          <label class="btn-browse" for="fileInput">Browse files</label>
+          <input type="file" id="fileInput" multiple accept="image/*" hidden />
+        </div>
+      </div>
+    </section>
+
+    <!-- Queue Section -->
+    <section class="queue-section" id="queueSection" style="display:none">
+      <div class="queue-header">
+        <h2 class="section-title">Queue <span id="queueCount" class="count-badge">0</span></h2>
+        <div class="queue-actions">
+          <button class="btn-ghost" id="clearBtn">Clear all</button>
+          <button class="btn-primary" id="processBtn">Remove Backgrounds</button>
+        </div>
+      </div>
+
+      <!-- Overall progress -->
+      <div class="overall-progress" id="overallProgress" style="display:none">
+        <div class="progress-meta">
+          <span class="progress-label">Processing batch…</span>
+          <span class="progress-frac" id="progressFrac">0 / 0</span>
+        </div>
+        <div class="progress-track">
+          <div class="progress-fill" id="progressFill" style="width:0%"></div>
+        </div>
+      </div>
+
+      <ul class="file-list" id="fileList"></ul>
+    </section>
+
+    <!-- Results Section -->
+    <section class="results-section" id="resultsSection" style="display:none">
+      <div class="results-header">
+        <h2 class="section-title">Results</h2>
+        <button class="btn-primary" id="downloadAllBtn">↓ Download all as ZIP</button>
+      </div>
+      <div class="results-grid" id="resultsGrid"></div>
+    </section>
+  </main>
+
+  <footer>
+    <span>Powered by <a href="https://github.com/danielgatis/rembg" target="_blank">rembg</a> · runs fully local</span>
+  </footer>
+
+  <script src="/static/js/app.js"></script>
+</body>
+</html>
